@@ -1,3 +1,38 @@
+Our work is based on the Ontolearn repository (https://github.com/dice-group/Ontolearn).
+Our TDL++ approach can be found at ontolearn/learners/tdl_refinement.py
+## **Setup**:
+```shell
+git clone https://github.com/dice-group/Ontolearn.git 
+# To create a virtual python env with conda 
+conda create -n venv python=3.11 --no-default-packages && conda activate venv && pip install -e .
+# To download knowledge graphs
+wget https://files.dice-research.org/projects/Ontolearn/KGs.zip -O ./KGs.zip && unzip KGs.zip
+# To download learning problems
+wget https://files.dice-research.org/projects/Ontolearn/LPs.zip -O ./LPs.zip && unzip LPs.zip
+```
+#### Examples (using Mutagenesis dataset)
+StratifiedKFold Cross Validating DL Concept Learning Algorithms 
+```shell
+python examples/concept_learning_cv_evaluation.py --lps LPs/Mutagenesis/lps.json --kb KGs/Mutagenesis/mutagenesis.owl --max_runtime 60 --report mutagenesis.csv --learner_types tdl tdl_refinement --folds 10
+```
+DL Concept Learning Algorithms Evaluation
+```shell
+python examples/concept_learning_evaluation.py --lps LPs/Mutagenesis/lps.json --kb KGs/Mutagenesis/mutagenesis.owl --max_runtime 60 --report mutagenesis.csv --learner_types tdl tdl_refinement
+```
+Running TDL++ only:
+```shell
+python examples/concept_learning_with_tdl_refinement_local_kb
+```
+Generating random LPs biased towards numerical data properties.
+```shell
+python generate_numeric_lps.py --kb KGs/Mutagenesis/mutagenesis.owl --output lps_numeric.json --num-lps 50 --min-examples 10
+```
+
+For further usage see Ontolearn README.md below.
+
+---
+
+
 [![Downloads](https://static.pepy.tech/badge/ontolearn)](https://pepy.tech/project/ontolearn)
 [![Downloads](https://img.shields.io/pypi/dm/ontolearn)](https://pypi.org/project/ontolearn/)
 [![Coverage](https://img.shields.io/badge/coverage-86%25-green)](https://ontolearn-docs-dice-group.netlify.app/usage/09_further_resources#code-coverage)
